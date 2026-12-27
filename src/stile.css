@@ -79,12 +79,12 @@ h1, h2, h3, p { margin: 0; }
 .filtri button { flex: none; height: 36px; padding: 0 16px; border-radius: 999px; background: var(--riempi); font-size: 14px; font-weight: 600; }
 .filtri button[aria-pressed="true"] { background: var(--testo-1); color: var(--fondo); }
 .centro { text-align: center; padding: 40px 0; } .errore button { color: var(--blu); }
-.griglia { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px 12px; }
-.capo { display: grid; gap: 8px; min-width: 0; text-align: center; animation: appendi .7s var(--molla) both; animation-delay: calc(var(--i) * 40ms); transform-origin: 50% 0; transition: transform .35s var(--scatto); }
+.griglia { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 18px 10px; }
+.capo { display: grid; align-content: start; gap: 8px; min-width: 0; text-align: center; animation: appendi .7s var(--molla) both; animation-delay: calc(var(--i) * 40ms); transform-origin: 50% 0; transition: transform .35s var(--scatto); }
 .capo:active { transform: scale(.96); }
-.capo b { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.vetrina { position: relative; display: grid; place-items: center; aspect-ratio: 3 / 4; padding: 10px; overflow: hidden; border-radius: 22px; background: var(--carta); box-shadow: 0 1px 3px rgba(0, 0, 0, .08); }
-.vetrina img { position: absolute; inset: 10px; width: calc(100% - 20px); height: calc(100% - 20px); object-fit: contain; animation: sfuma .4s ease; }
+.capo b { font-size: 13px; font-weight: 600; line-height: 1.25; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.vetrina { position: relative; display: grid; place-items: center; aspect-ratio: 2 / 5; padding: 10px; overflow: hidden; border-radius: 22px; background: var(--carta); box-shadow: 0 1px 3px rgba(0, 0, 0, .08); }
+.vetrina img { position: absolute; inset: 8px 4px; width: calc(100% - 8px); height: calc(100% - 16px); object-fit: contain; animation: sfuma .4s ease; }
 .senza { display: grid; justify-items: center; gap: 8px; color: var(--testo-2); font-size: 13px; }
 .scheda { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .grande-foto { position: relative; display: grid; place-items: center; height: min(52dvh, 460px); border-radius: 22px; overflow: hidden; background: var(--carta); cursor: pointer; }
