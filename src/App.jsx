@@ -4,6 +4,7 @@ import { server } from './server.js'
 import Accesso from './ui/Accesso.jsx'
 import { Foto } from './ui/Foto.jsx'
 import Scheda from './ui/Scheda.jsx'
+import { sistema } from './arrivi.js'
 
 export default function App() {
   const [utente, setUtente] = useState(undefined)
@@ -21,6 +22,7 @@ export default function App() {
     const { data, error } = await server.from('capi').select('*').eq('sezione', 'cravatte').order('creato')
     if (error) return setErrore('Non riesco a leggere l’armadio. Controlla la connessione.')
     setErrore(''); setCapi(data)
+    if (await sistema(data)) leggi()
   }, [])
 
   useEffect(() => {
@@ -61,7 +63,7 @@ export default function App() {
       <main className="griglia" key={scelto}>
         {visti.map((c, i) => (
           <button key={c.id} className="capo" style={{ '--i': Math.min(i, 14) }} onClick={() => setAperto(c.id)}>
-            <span className="vetrina"><Foto percorso={c.foto} /></span>
+            <span className="vetrina"><Foto percorso={c.foto?.startsWith('arrivo:') ? null : c.foto} /></span>
             <b>{c.nome}</b>
           </button>
         ))}
