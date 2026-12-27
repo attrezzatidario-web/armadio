@@ -47,7 +47,7 @@ export default function App() {
           <h1>Cravatte</h1>
           <p>{capi ? `${capi.length} nell’armadio` : ' '}</p>
         </div>
-        <button className="tondo" aria-label="Esci" onClick={() => confirm('Vuoi uscire?') && server.auth.signOut()}><LogOut className="ico" aria-hidden /></button>
+        <button className="tondo" aria-label="Esci" onClick={() => confirm('Vuoi uscire?') && server.auth.signOut({ scope: 'local' })}><LogOut className="ico" aria-hidden /></button>
         <button className="tondo blu" aria-label="Aggiungi" onClick={() => setAperto('nuovo')}><Plus className="ico" aria-hidden /></button>
       </header>
 
